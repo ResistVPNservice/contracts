@@ -118,6 +118,18 @@ class SubscriptionExtended(Event):
     short_uuid: str
 
 
+class PromoRewarded(Event):
+    """subscription-service: друг впервые оплатил — пригласившему выдан промокод."""
+
+    TOPIC: ClassVar[str] = "subscription.promo-rewarded"
+
+    tg_id: int  # кому награда
+    friend_username: str | None = None
+    code: str
+    months: int
+    days: int
+
+
 ALL_EVENTS: tuple[type[Event], ...] = (
     TrialActivated,
     PaymentSucceeded,
@@ -125,4 +137,5 @@ ALL_EVENTS: tuple[type[Event], ...] = (
     AccessExtended,
     ProvisioningFailed,
     SubscriptionExtended,
+    PromoRewarded,
 )

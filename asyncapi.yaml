@@ -35,6 +35,11 @@ channels:
     messages:
       SubscriptionExtended:
         $ref: '#/components/messages/SubscriptionExtended'
+  PromoRewarded:
+    address: subscription.promo-rewarded
+    messages:
+      PromoRewarded:
+        $ref: '#/components/messages/PromoRewarded'
 components:
   messages:
     TrialActivated:
@@ -67,3 +72,8 @@ components:
       contentType: application/json
       payload:
         $ref: './schemas/subscription.extended.json'
+    PromoRewarded:
+      summary: "subscription-service: друг впервые оплатил — пригласившему выдан промокод."
+      contentType: application/json
+      payload:
+        $ref: './schemas/subscription.promo-rewarded.json'

@@ -1,0 +1,52 @@
+{
+  "description": "subscription-service: друг впервые оплатил — пригласившему выдан промокод.",
+  "properties": {
+    "code": {
+      "title": "Code",
+      "type": "string"
+    },
+    "days": {
+      "title": "Days",
+      "type": "integer"
+    },
+    "event_id": {
+      "format": "uuid",
+      "title": "Event Id",
+      "type": "string"
+    },
+    "friend_username": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Friend Username"
+    },
+    "months": {
+      "title": "Months",
+      "type": "integer"
+    },
+    "occurred_at": {
+      "format": "date-time",
+      "title": "Occurred At",
+      "type": "string"
+    },
+    "tg_id": {
+      "title": "Tg Id",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "tg_id",
+    "code",
+    "months",
+    "days"
+  ],
+  "title": "PromoRewarded",
+  "type": "object",
+  "x-topic": "subscription.promo-rewarded"
+}
